@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f9">
+    <meta name="description" content="Ajoutez un filigrane à vos copies de documents directement dans votre navigateur.">
+    <title>Trace — Filigranez vos documents</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="css/styles.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script defer src="js/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Trace, accueil">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>trace<span class="brand-period">.</span></span>
+      </a>
+      <div class="privacy-pill"><span class="privacy-dot"></span>Traitement 100 % local</div>
+    </header>
+
+    <main class="app-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="eyebrow-line"></span>VOTRE DOCUMENT, VOTRE CONTRÔLE</div>
+        <h1 id="page-title">Une copie, <span>bien identifiée.</span></h1>
+        <p>Ajoutez un filigrane à vos documents en quelques secondes. Vos fichiers restent sur votre appareil.</p>
+      </section>
+
+      <div class="workspace">
+        <aside class="settings-panel" aria-label="Paramètres du filigrane">
+          <div class="panel-heading">
+            <div>
+              <span class="section-kicker">PERSONNALISATION</span>
+              <h2>Votre filigrane</h2>
+            </div>
+            <span class="edit-icon" aria-hidden="true">✳</span>
+          </div>
+
+          <label class="field-label" for="watermark-text">Texte du filigrane</label>
+          <div class="text-input-wrap"><input id="watermark-text" type="text" maxlength="80" value="" autocomplete="off"><span class="input-edit" aria-hidden="true">↗</span></div>
+
+          <div class="control-group">
+            <div class="control-heading"><label class="field-label" for="size">Taille</label><output id="size-value" for="size">7 %</output></div>
+            <input id="size" type="range" min="2" max="12" value="7">
+            <div class="range-hints"><span>Discret</span><span>Visible</span></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-heading"><label class="field-label" for="angle">Inclinaison</label><output id="angle-value" for="angle">−35°</output></div>
+            <input id="angle" type="range" min="-60" max="60" value="-35">
+            <div class="range-hints"><span>−60°</span><span>+60°</span></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-heading"><label class="field-label" for="spacing">Espacement</label><output id="spacing-value" for="spacing">10 %</output></div>
+            <input id="spacing" type="range" min="0" max="28" value="10">
+            <div class="range-hints"><span>Rapproché</span><span>Espacé</span></div>
+          </div>
+
+          <div class="color-row">
+            <div><label class="field-label" for="color">Couleur</label><span class="field-note">Teinte du texte</span></div>
+            <label class="color-picker" for="color"><input id="color" type="color" value="#808080" aria-label="Couleur du filigrane"><span class="color-value">#808080</span><span class="color-swatch" aria-hidden="true"></span></label>
+          </div>
+
+          <div class="repeat-row">
+            <div><span class="field-label">Répéter le motif</span><span class="field-note">Couvrir toute la page</span></div>
+            <label class="switch"><input id="repeat" type="checkbox" checked><span class="switch-track"></span><span class="sr-only">Répéter le filigrane sur toute la page</span></label>
+          </div>
+
+          <div class="panel-divider"></div>
+          <button class="choose-file" id="choose-file" type="button"><span class="upload-icon" aria-hidden="true">↑</span><span>Choisir un document</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+          <input id="file-input" class="sr-only" type="file" accept="application/pdf,image/png,image/jpeg,.pdf,.png,.jpg,.jpeg">
+          <p class="format-note">PDF, PNG ou JPG <span>·</span> 25 Mo max.</p>
+        </aside>
+
+        <section class="preview-panel" aria-label="Aperçu du document">
+          <div class="preview-toolbar">
+            <div class="preview-title"><span class="preview-live-dot"></span><span>Aperçu en direct</span></div>
+            <div class="page-controls" id="page-controls" hidden>
+              <button id="previous-page" type="button" aria-label="Page précédente">←</button>
+              <span><span id="page-number">1</span><span class="page-slash"> / </span><span id="page-count">1</span></span>
+              <button id="next-page" type="button" aria-label="Page suivante">→</button>
+            </div>
+            <span class="preview-zoom" id="preview-zoom">100 %</span>
+          </div>
+          <div class="preview-stage" id="preview-stage">
+            <div class="empty-state" id="empty-state">
+              <div class="empty-art" aria-hidden="true">
+                <div class="paper-back"></div>
+                <div class="paper-front"><span class="paper-fold"></span><span class="paper-line line-one"></span><span class="paper-line line-two"></span><span class="paper-line line-three"></span><span class="paper-stamp">COPIE</span></div>
+                <span class="spark spark-one">✳</span><span class="spark spark-two">✦</span>
+              </div>
+              <h3>Votre aperçu apparaîtra ici</h3>
+              <p>Importez un PDF ou une image pour commencer.</p>
+              <button class="browse-link" id="browse-link" type="button">Parcourir les fichiers <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="canvas-wrap" id="canvas-wrap" hidden><canvas id="preview-canvas" aria-label="Aperçu du document avec filigrane"></canvas></div>
+            <div class="loading-state" id="loading-state" hidden><span class="loader"></span><span id="loading-message">Chargement du document…</span></div>
+            <div class="error-state" id="error-state" role="alert" hidden></div>
+          </div>
+          <div class="preview-footer">
+            <div class="file-info" id="file-info" hidden><span class="file-type-icon" id="file-type-icon">PDF</span><span class="file-details"><strong id="file-name">document.pdf</strong><span id="file-meta">Prêt à exporter</span></span></div>
+            <span class="preview-hint" id="preview-hint">Importez un fichier pour voir le résultat</span>
+            <div class="download-actions" id="download-actions" hidden>
+              <button class="download-button secondary-button" id="download-image" type="button">PNG <span aria-hidden="true">↓</span></button>
+              <button class="download-button primary-button" id="download-pdf" type="button">Télécharger le PDF <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+          <div class="progress-wrap" id="progress-wrap" hidden><div class="progress-track"><span id="progress-bar"></span></div><span id="progress-label">Préparation…</span></div>
+        </section>
+      </div>
+
+      <div class="trust-note"><span class="lock-icon" aria-hidden="true">▣</span><span><strong>Confidentiel par conception.</strong> Le fichier est traité dans votre navigateur et n’est jamais envoyé sur un serveur.</span><span class="trust-separator">·</span><span>PDF aplati à l’export</span></div>
+      <footer class="site-footer"><span>TRACE <span class="footer-dot">·</span> PROTÉGEZ CE QUI COMPTE</span><span>Simple, privé, à vous.</span></footer>
+    </main>
+  </body>
+</html>
